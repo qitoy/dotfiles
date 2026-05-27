@@ -40,6 +40,8 @@
   };
   services.blueman.enable = true;
 
+  services.upower.enable = true;
+
   swapDevices = [
     {
       device = "/var/swapfile";
