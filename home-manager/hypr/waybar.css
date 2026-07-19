@@ -98,7 +98,8 @@ button:hover {
   margin-right: 0;
 }
 
-#battery.charging, #battery.plugged {
+#battery.charging,
+#battery.plugged {
   color: #26a65b;
 }
 

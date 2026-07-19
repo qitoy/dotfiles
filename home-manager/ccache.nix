@@ -1,7 +1,8 @@
 {
   pkgs,
   ...
-}: {
+}:
+{
   home.packages = [ pkgs.ccache ];
   home.sessionVariables = {
     USE_CCACHE = 1;
