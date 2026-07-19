@@ -54,11 +54,10 @@
         "Mod+D" = {
           _props.hotkey-overlay-title = "Run an Application";
           spawn = [
-            "noctalia-shell"
-            "ipc"
-            "call"
+            "noctalia"
+            "msg"
+            "panel-toggle"
             "launcher"
-            "toggle"
           ];
         };
         "Super+Alt+L" = {
@@ -252,7 +251,7 @@
       };
     };
     spawn-at-startup = [
-      "noctalia-shell"
+      "noctalia"
     ];
   };
 }

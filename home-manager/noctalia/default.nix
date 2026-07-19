@@ -8,29 +8,39 @@
     inputs.noctalia.homeModules.default
   ];
 
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = pkgs.stdenv.hostPlatform.isLinux;
+
     settings = {
+      config_version = 2;
+
       bar = {
         position = "top";
+        margin_ends = 0;
         widgets = {
-          left = [
-            { id = "Launcher"; }
-            { id = "SystemMonitor"; }
-            { id = "ActiveWindow"; }
+          start = [
+            "session"
+            "control-center"
+            "launcher"
+            "wallpaper"
           ];
-          center = [ { id = "Workspace"; } ];
-          right = [
-            { id = "NotificationHistory"; }
-            { id = "Battery"; }
-            { id = "Volume"; }
-            { id = "Brightness"; }
-            {
-              id = "Clock";
-              formatHorizontal = "yyyy-MM-dd HH:mm:ss";
-            }
-            { id = "ControlCenter"; }
+          center = [ "workspaces" ];
+          end = [
+            "notifications"
+            "clipboard"
+            "network"
+            "bluetooth"
+            "volume"
+            "brightness"
+            "battery"
+            "clock"
           ];
+        };
+      };
+
+      widget = {
+        clock = {
+          format = "{:%Y-%m-%d} {:%H:%M:%S}";
         };
       };
     };
