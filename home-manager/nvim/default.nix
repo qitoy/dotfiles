@@ -25,7 +25,7 @@
       copilot-language-server
       efm-langserver
       nixd
-      nixfmt-rfc-style
+      nixfmt
       nodejs
       python3Packages.python-lsp-server
       taplo
@@ -35,5 +35,7 @@
     ];
     defaultEditor = true;
     sideloadInitLua = true;
+    withRuby = false;
+    withPython3 = false;
   };
 }

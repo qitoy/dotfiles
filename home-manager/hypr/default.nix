@@ -7,6 +7,7 @@ in
 
   wayland.windowManager.hyprland = {
     enable = isLinux;
+    configType = "hyprlang";
 
     settings = {
       general = {
