@@ -12,12 +12,7 @@
 
       flake = {
         nixosConfigurations = {
-          asahi = import ./systems/asahi { inherit inputs; };
           nixos = import ./systems/nixos { inherit inputs; };
-        };
-        darwinConfigurations = {
-          darwin = import ./systems/darwin { inherit inputs; };
-          work = import ./systems/work { inherit inputs; };
         };
       };
 
@@ -40,7 +35,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-24.11";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -51,11 +45,6 @@
 
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-darwin = {
-      url = "github:LnL7/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -73,22 +62,12 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    nixos-apple-silicon = {
-      url = "github:tpwrules/nixos-apple-silicon";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     qitoy-pkgs.url = "./qitoy-pkgs";
-
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   nixConfig = {

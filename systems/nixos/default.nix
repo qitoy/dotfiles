@@ -4,8 +4,7 @@
 let
   username = "qitoy";
   system = "x86_64-linux";
-  pkgs = import inputs.nixpkgs { inherit system; };
-  sources = pkgs.callPackage ../../_sources/generated.nix { };
+  sources = inputs.nixpkgs.legacyPackages.${system}.callPackage ../../_sources/generated.nix { };
 in
 inputs.nixpkgs.lib.nixosSystem {
   inherit system;

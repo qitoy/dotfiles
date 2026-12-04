@@ -4,7 +4,6 @@
 !/flake.nix
 !/flake.lock
 !/nixos/**
-!/nix-darwin/**
 !/home-manager/**
 !/systems/**
 !/_sources/**
@@ -18,9 +17,5 @@
 /vim/nundo/*
 !/vim/undo/.gitkeep
 !/vim/nundo/.gitkeep
-!/.github/**
 !/config/efm-langserver/*
 !/config/gh/config.yml
-!/config/i3/config
-!/config/sway/*
-!/karabiner/*
