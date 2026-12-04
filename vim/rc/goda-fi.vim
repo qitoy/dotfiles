@@ -6,10 +6,11 @@ lua require('ui_select').setup()
 nmap <Plug>(leader)u <Plug>(goda-fi)
 nmap m <Plug>(goda-fi)
 
+function s:in_git() abort
+  return '.git'->finddir(';') !=# '' || '.git'->findfile(';') !=# ''
+endfunction
 nnoremap <Plug>(goda-fi)m <Cmd>call goda_fi#start(#{
-\ sources: ['fileold']
-\   + ('.git'->finddir(';') != '' || '.git'->findfile(';') != ''
-\     ? ['filegit'] : []),
+\ sources: ['fileold'] + (<SID>in_git() ? ['filegit'] : []),
 \ unique: v:true,
 \})<CR>
 nnoremap <Plug>(goda-fi)b <Cmd>call goda_fi#start(#{ sources: ['buffer'] })<CR>
