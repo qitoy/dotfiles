@@ -18,4 +18,3 @@
 !/vim/undo/.gitkeep
 !/vim/nundo/.gitkeep
 !/config/efm-langserver/*
-!/config/gh/config.yml
