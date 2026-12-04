@@ -10,11 +10,6 @@ inputs.nixpkgs.lib.nixosSystem {
   inherit system;
   specialArgs = { inherit username; };
   modules = [
-    {
-      nixpkgs = {
-        config.allowUnfree = true;
-      };
-    }
     inputs.xremap.nixosModules.default
     ../../nixos
     ./hardware-configuration.nix

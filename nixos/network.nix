@@ -1,6 +1,5 @@
 { config, ... }:
 {
-  # networking.hostName = "nixos"; # Define your hostname.
   networking = {
     wireless.iwd = {
       enable = true;

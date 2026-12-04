@@ -1,8 +1,6 @@
-{ pkgs, ... }:
 {
   programs.ghostty = {
     enable = true;
-    package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.ghostty else pkgs.ghostty-bin;
     clearDefaultKeybinds = true;
     settings = {
       font-size = 12;
@@ -31,8 +29,6 @@
         "global:super+shift+enter=toggle_quick_terminal"
       ];
 
-      macos-option-as-alt = true;
-      macos-non-native-fullscreen = true;
       quick-terminal-position = "top";
       quick-terminal-screen = "main";
     };

@@ -1,5 +1,4 @@
 {
-  pkgs,
   inputs,
   ...
 }:
@@ -9,7 +8,7 @@
   ];
 
   programs.noctalia = {
-    enable = pkgs.stdenv.hostPlatform.isLinux;
+    enable = true;
 
     settings = {
       config_version = 2;

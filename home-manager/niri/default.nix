@@ -1,10 +1,7 @@
-{
-  pkgs,
-  ...
-}:
+{ ... }:
 {
   qitoy.programs.niri = {
-    enable = pkgs.stdenv.hostPlatform.isLinux;
+    enable = true;
     xwayland = true;
     settings = {
       input = {

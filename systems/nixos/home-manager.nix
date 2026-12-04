@@ -6,7 +6,6 @@
 {
   home.username = username;
   home.homeDirectory = "/home/${username}";
-  qitoy.util.user.email = "itmkan@icloud.com";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release

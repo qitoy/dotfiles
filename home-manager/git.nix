@@ -1,9 +1,8 @@
-{
-  config,
-  ...
-}:
 let
-  inherit (config.qitoy.util) user;
+  user = {
+    name = "qitoy";
+    email = "itmkan@icloud.com";
+  };
 in
 {
   programs.git = {
