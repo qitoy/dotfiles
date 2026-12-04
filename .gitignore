@@ -10,11 +10,5 @@
 !/nvfetcher.toml
 !/qitoy-pkgs/**
 
-!/latexmkrc
 !/.gitignore
 !/vim/**
-/vim/undo/*
-/vim/nundo/*
-!/vim/undo/.gitkeep
-!/vim/nundo/.gitkeep
-!/config/efm-langserver/*

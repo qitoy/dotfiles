@@ -22,7 +22,6 @@
     extraPackages = with pkgs; [
       clang-tools
       copilot-language-server
-      efm-langserver
       nixd
       nixfmt
       nodejs

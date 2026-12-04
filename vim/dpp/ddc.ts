@@ -113,14 +113,6 @@ export class Config extends BaseConfig {
       sources: ["nvim-lua", "denippet", "around"],
     });
 
-    args.contextBuilder.patchFiletype("satysfi", {
-      sourceOptions: {
-        _: {
-          keywordPattern: "(\\w|-)*",
-        },
-      },
-    });
-
     args.contextBuilder.patchFiletype("nix", {
       sourceOptions: {
         _: {

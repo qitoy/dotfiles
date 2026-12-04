@@ -12,14 +12,7 @@
     tree
   ];
 
-  home.file = {
-    ".latexmkrc".source = ../latexmkrc;
-  };
-
   xdg.enable = true;
-  xdg.configFile = {
-    "efm-langserver".source = ../config/efm-langserver;
-  };
 
   programs.direnv = {
     enable = true;

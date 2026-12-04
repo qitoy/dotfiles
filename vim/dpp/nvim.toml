@@ -74,28 +74,12 @@ vim.lsp.config('rust_analyzer', {
   },
 })
 
-vim.lsp.config('satysfi_ls', {
-  cmd = { 'satysfi-language-server' },
-  filetypes = { 'satysfi' },
-  root_markers = { '.git' },
-  single_file_support = true,
-})
-
-vim.lsp.config('efm', {
-  cmd = { 'efm-langserver' },
-  filetypes = { 'satysfi' },
-  root_markers = { '.git' },
-  single_file_support = true,
-})
-
 vim.lsp.enable({
   "clangd",
   "denols",
-  "efm",
   "nixd",
   "pylsp",
   "rust_analyzer",
-  "satysfi_ls",
   "taplo",
   "texlab",
   "vimls",

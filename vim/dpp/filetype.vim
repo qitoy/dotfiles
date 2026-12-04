@@ -30,10 +30,6 @@ nnoremap <buffer> K
 \ <cmd>QuickRun -exec '/usr/bin/env ejdict %{expand("<cword>")}' -outputter popup<CR>
 " }}}
 
-" satysfi {{{
-setlocal wrap
-" }}}
-
 " tex {{{
 setlocal wrap
 " }}}

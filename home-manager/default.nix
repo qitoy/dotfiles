@@ -1,7 +1,6 @@
 {
   imports = [
     ./modules/niri
-    ./modules/util
 
     ./common.nix
     ./compe
@@ -12,6 +11,5 @@
     ./nvim
     ./terminal
     ./zsh
-    ./ccache.nix
   ];
 }

@@ -53,7 +53,6 @@ set nohlsearch
 
 " undo永続化
 set undofile
-let &undodir = expand('~/.vim/nundo/')
 
 " マウス
 set mouse=
