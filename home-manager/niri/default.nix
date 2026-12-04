@@ -60,10 +60,6 @@
             "launcher"
           ];
         };
-        "Super+Alt+L" = {
-          _props.hotkey-overlay-title = "Lock the Screen";
-          spawn = "swaylock";
-        };
         "Super+Alt+S" = {
           _props = {
             allow-when-locked = true;

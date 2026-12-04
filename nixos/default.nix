@@ -61,9 +61,6 @@
     gcc
     wl-clipboard
     xdg-utils
-
-    # for hyprland
-    libnotify
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -74,11 +71,8 @@
   #   enableSSHSupport = true;
   # };
 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-  security.pam.services.swaylock = { }; # for swaylock
+  programs.niri.enable = true;
+  security.rtkit.enable = true;
 
   programs.zsh.enable = true;
 

@@ -7,7 +7,6 @@
     ./compe
     ./fonts.nix
     ./git.nix
-    ./hypr
     ./niri
     ./noctalia
     ./nvim
