@@ -68,6 +68,16 @@
     };
 
     qitoy-pkgs.url = "./qitoy-pkgs";
+
+    cargo-equip = {
+      url = "github:qitoy/cargo-equip/support-edition2024-atcoder2025";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   nixConfig = {

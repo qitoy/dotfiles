@@ -1,19 +1,8 @@
 {
   sources,
-  rustPlatform,
-  pkg-config,
-  openssl,
   python3Packages,
 }:
 {
-  cargo-equip = rustPlatform.buildRustPackage {
-    inherit (sources.cargo-equip) pname version src;
-    cargoLock = sources.cargo-equip.cargoLock."Cargo.lock";
-    nativeBuildInputs = [ pkg-config ];
-    buildInputs = [ openssl ];
-    doCheck = false;
-  };
-
   online-judge-verify-helper = python3Packages.buildPythonApplication {
     inherit (sources.online-judge-verify-helper) pname version src;
     pyproject = true;

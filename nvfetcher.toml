@@ -1,8 +1,3 @@
 [online-judge-verify-helper]
 src.git = "https://github.com/online-judge-tools/verification-helper.git"
 fetch.github = "online-judge-tools/verification-helper"
-
-[cargo-equip]
-src.github = "qryxip/cargo-equip"
-fetch.github = "qryxip/cargo-equip"
-cargo_locks = ["Cargo.lock"]
