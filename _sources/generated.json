@@ -1,30 +1,4 @@
 {
-  "cargo-compete": {
-    "cargoLocks": {
-      "Cargo.lock": [
-        "./cargo-compete-v0.10.7/Cargo.lock",
-        {}
-      ]
-    },
-    "date": null,
-    "extract": null,
-    "name": "cargo-compete",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "deepClone": false,
-      "fetchSubmodules": false,
-      "leaveDotGit": false,
-      "name": null,
-      "owner": "qryxip",
-      "repo": "cargo-compete",
-      "rev": "v0.10.7",
-      "sha256": "sha256-qlRVHSUVOqdTx4H3pE19Fy634742veTisHm6IqfKBUQ=",
-      "sparseCheckout": [],
-      "type": "github"
-    },
-    "version": "v0.10.7"
-  },
   "cargo-equip": {
     "cargoLocks": {
       "Cargo.lock": [
@@ -51,27 +25,6 @@
     },
     "version": "v0.20.1"
   },
-  "nvim-treesitter-main": {
-    "cargoLocks": null,
-    "date": "2025-09-13",
-    "extract": null,
-    "name": "nvim-treesitter-main",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "deepClone": false,
-      "fetchSubmodules": false,
-      "leaveDotGit": false,
-      "name": null,
-      "owner": "nvim-treesitter",
-      "repo": "nvim-treesitter",
-      "rev": "682d083292f01636622362cf9eb0e4b2f9de2b13",
-      "sha256": "sha256-XLJGKjK5SnabTuQYm9wZ+7uUbVrdI5cyI5fOxUoLPbU=",
-      "sparseCheckout": [],
-      "type": "github"
-    },
-    "version": "682d083292f01636622362cf9eb0e4b2f9de2b13"
-  },
   "online-judge-verify-helper": {
     "cargoLocks": null,
     "date": "2024-10-09",
@@ -92,67 +45,5 @@
       "type": "github"
     },
     "version": "adbff121b1f96de5f34e9f1483eb47d661c54075"
-  },
-  "pahcer": {
-    "cargoLocks": {
-      "Cargo.lock": [
-        "./pahcer-v0.3.1/Cargo.lock",
-        {}
-      ]
-    },
-    "date": null,
-    "extract": null,
-    "name": "pahcer",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "deepClone": false,
-      "fetchSubmodules": false,
-      "leaveDotGit": false,
-      "name": null,
-      "owner": "terry-u16",
-      "repo": "pahcer",
-      "rev": "v0.3.1",
-      "sha256": "sha256-LNQsmAvoAbWipdI9MZfeZfQ8826Dz0EzwjvHiICfFec=",
-      "sparseCheckout": [],
-      "type": "github"
-    },
-    "version": "v0.3.1"
-  },
-  "tree-sitter-satysfi": {
-    "cargoLocks": null,
-    "date": "2023-04-09",
-    "extract": null,
-    "name": "tree-sitter-satysfi",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "deepClone": false,
-      "fetchSubmodules": false,
-      "leaveDotGit": false,
-      "name": null,
-      "owner": "monaqa",
-      "repo": "tree-sitter-satysfi",
-      "rev": "5519c547418ecb31ac7d63e64653aed726b5d1c3",
-      "sha256": "sha256-yei8UHiVChYpx2UyPsDyOd3usItZN68rwu0+VoBtPi0=",
-      "sparseCheckout": [],
-      "type": "github"
-    },
-    "version": "5519c547418ecb31ac7d63e64653aed726b5d1c3"
-  },
-  "vivaldi-ffmpeg-codecs": {
-    "cargoLocks": null,
-    "date": null,
-    "extract": null,
-    "name": "vivaldi-ffmpeg-codecs",
-    "passthru": null,
-    "pinned": false,
-    "src": {
-      "name": null,
-      "sha256": "sha256-pBFKnW1zcthqyUhMG4DN/tVcSo41HTliuRYOscWTEwY=",
-      "type": "url",
-      "url": "https://api.snapcraft.io/api/v1/snaps/download/XKEcBqPM06H1Z7zGOdG5fbICuf8NWK5R_2899.snap"
-    },
-    "version": "126.0.6478.126"
   }
 }

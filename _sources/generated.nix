@@ -6,23 +6,6 @@
   dockerTools,
 }:
 {
-  cargo-compete = {
-    pname = "cargo-compete";
-    version = "v0.10.7";
-    src = fetchFromGitHub {
-      owner = "qryxip";
-      repo = "cargo-compete";
-      rev = "v0.10.7";
-      fetchSubmodules = false;
-      sha256 = "sha256-qlRVHSUVOqdTx4H3pE19Fy634742veTisHm6IqfKBUQ=";
-    };
-    cargoLock."Cargo.lock" = {
-      lockFile = ./cargo-compete-v0.10.7/Cargo.lock;
-      outputHashes = {
-
-      };
-    };
-  };
   cargo-equip = {
     pname = "cargo-equip";
     version = "v0.20.1";
@@ -40,18 +23,6 @@
       };
     };
   };
-  nvim-treesitter-main = {
-    pname = "nvim-treesitter-main";
-    version = "682d083292f01636622362cf9eb0e4b2f9de2b13";
-    src = fetchFromGitHub {
-      owner = "nvim-treesitter";
-      repo = "nvim-treesitter";
-      rev = "682d083292f01636622362cf9eb0e4b2f9de2b13";
-      fetchSubmodules = false;
-      sha256 = "sha256-XLJGKjK5SnabTuQYm9wZ+7uUbVrdI5cyI5fOxUoLPbU=";
-    };
-    date = "2025-09-13";
-  };
   online-judge-verify-helper = {
     pname = "online-judge-verify-helper";
     version = "adbff121b1f96de5f34e9f1483eb47d661c54075";
@@ -63,42 +34,5 @@
       sha256 = "sha256-f7Ge8kLRQv9uxdNGtgNsypGVY0XAnKPCg8HYQ5nT6mI=";
     };
     date = "2024-10-09";
-  };
-  pahcer = {
-    pname = "pahcer";
-    version = "v0.3.1";
-    src = fetchFromGitHub {
-      owner = "terry-u16";
-      repo = "pahcer";
-      rev = "v0.3.1";
-      fetchSubmodules = false;
-      sha256 = "sha256-LNQsmAvoAbWipdI9MZfeZfQ8826Dz0EzwjvHiICfFec=";
-    };
-    cargoLock."Cargo.lock" = {
-      lockFile = ./pahcer-v0.3.1/Cargo.lock;
-      outputHashes = {
-
-      };
-    };
-  };
-  tree-sitter-satysfi = {
-    pname = "tree-sitter-satysfi";
-    version = "5519c547418ecb31ac7d63e64653aed726b5d1c3";
-    src = fetchFromGitHub {
-      owner = "monaqa";
-      repo = "tree-sitter-satysfi";
-      rev = "5519c547418ecb31ac7d63e64653aed726b5d1c3";
-      fetchSubmodules = false;
-      sha256 = "sha256-yei8UHiVChYpx2UyPsDyOd3usItZN68rwu0+VoBtPi0=";
-    };
-    date = "2023-04-09";
-  };
-  vivaldi-ffmpeg-codecs = {
-    pname = "vivaldi-ffmpeg-codecs";
-    version = "126.0.6478.126";
-    src = fetchurl {
-      url = "https://api.snapcraft.io/api/v1/snaps/download/XKEcBqPM06H1Z7zGOdG5fbICuf8NWK5R_2899.snap";
-      sha256 = "sha256-pBFKnW1zcthqyUhMG4DN/tVcSo41HTliuRYOscWTEwY=";
-    };
   };
 }

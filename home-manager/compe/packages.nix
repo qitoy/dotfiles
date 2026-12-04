@@ -14,11 +14,6 @@
     doCheck = false;
   };
 
-  pahcer = rustPlatform.buildRustPackage {
-    inherit (sources.pahcer) pname version src;
-    cargoLock = sources.pahcer.cargoLock."Cargo.lock";
-  };
-
   online-judge-verify-helper = python3Packages.buildPythonApplication {
     inherit (sources.online-judge-verify-helper) pname version src;
     pyproject = true;

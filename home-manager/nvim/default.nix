@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  sources,
   inputs,
   ...
 }:
@@ -13,7 +12,7 @@
     pkgs.lib.attrsets.foldlAttrs (
       acc: name: drv:
       acc // { "${base}/${name}".source = drv; }
-    ) { } (import ./plugins.nix { inherit pkgs sources; });
+    ) { } (import ./plugins.nix { inherit pkgs; });
   xdg.configFile = {
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/vim";
   };

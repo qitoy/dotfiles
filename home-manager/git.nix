@@ -20,7 +20,6 @@ in
       "*.netrwhist"
       "*.out"
       "*.gch"
-      "*.satysfi-aux"
       ".jj"
       "result"
       "result-*"

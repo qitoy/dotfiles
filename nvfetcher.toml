@@ -2,30 +2,7 @@
 src.git = "https://github.com/online-judge-tools/verification-helper.git"
 fetch.github = "online-judge-tools/verification-helper"
 
-[vivaldi-ffmpeg-codecs]
-src.manual = "126.0.6478.126"
-fetch.url = "https://api.snapcraft.io/api/v1/snaps/download/XKEcBqPM06H1Z7zGOdG5fbICuf8NWK5R_2899.snap"
-
-[cargo-compete]
-src.github = "qryxip/cargo-compete"
-fetch.github = "qryxip/cargo-compete"
-cargo_locks = ["Cargo.lock"]
-
 [cargo-equip]
 src.github = "qryxip/cargo-equip"
 fetch.github = "qryxip/cargo-equip"
 cargo_locks = ["Cargo.lock"]
-
-[pahcer]
-src.github = "terry-u16/pahcer"
-fetch.github = "terry-u16/pahcer"
-cargo_locks = ["Cargo.lock"]
-
-[tree-sitter-satysfi]
-src.git = "https://github.com/monaqa/tree-sitter-satysfi.git"
-fetch.github = "monaqa/tree-sitter-satysfi"
-
-[nvim-treesitter-main]
-src.git = "https://github.com/nvim-treesitter/nvim-treesitter.git"
-src.branch = "main"
-fetch.github = "nvim-treesitter/nvim-treesitter"
