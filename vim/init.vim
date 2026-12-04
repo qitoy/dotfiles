@@ -5,15 +5,15 @@ augroup vimrc
   autocmd!
 augroup END
 
-" dpp install
+" goda-pm install
 const s:cache = expand('~/.cache')
 if !isdirectory(s:cache)
   call mkdir(s:cache, 'p')
 endif
-const s:dpp_cache = s:cache .. '/dpp'
+const s:goda_pm_base = s:cache .. '/goda-pm'
 
 function InitPlugin(plugin)
-  let dir = s:cache .. '/dpp/repos/github.com/' .. a:plugin
+  let dir = s:goda_pm_base .. '/repos/github.com/' .. a:plugin
   if !dir->isdirectory()
     execute '!git clone https://github.com/' .. a:plugin dir
   endif
@@ -21,37 +21,33 @@ function InitPlugin(plugin)
 endfunction
 
 let $VIM_DIR = expand('<script>:p:h')
-let $VIM_DPP = $VIM_DIR .. '/dpp'
+let $VIM_RC = $VIM_DIR .. '/rc'
 
-call InitPlugin('Shougo/dpp.vim')
-" need to load lazy plugins
-call InitPlugin('Shougo/dpp-ext-lazy')
+" The configuration (main.go) of goda-pm
+let g:goda_pm#config_dir = $VIM_RC .. '/goda-pm'
 
-if dpp#min#load_state(s:cache .. '/dpp')
-  echohl WarningMsg | echomsg 'begin make state' | echohl NONE
+call InitPlugin('Shougo/goda-pm.vim')
 
-  for s:plugin in [
-  \ 'Shougo/dpp-ext-installer',
-  \ 'Shougo/dpp-ext-toml',
-  \ 'Shougo/dpp-ext-local',
-  \ 'Shougo/dpp-protocol-git',
-  \ 'vim-denops/denops.vim',
-  \]
-    call InitPlugin(s:plugin)
-  endfor
+if s:goda_pm_base->goda_pm#min#load_state()
+  " goda.vim and goda-pm-ext-lazy.vim are needed to make the state
+  call InitPlugin('Shougo/goda.vim')
+  call InitPlugin('Shougo/goda-pm-ext-lazy.vim')
 
-  call denops#server#wait_async({
-  \-> dpp#make_state(s:dpp_cache, '$VIM_DPP/dpp.ts'->expand())
-  \})
+  autocmd vimrc VimEnter * ++once
+  \ : echohl WarningMsg | echomsg 'begin make state' | echohl NONE
+  \ | call goda_pm#make_state(s:goda_pm_base)
 else
-  autocmd vimrc BufWritePost *.lua,*.vim,*.toml,*.ts,vimrc,.vimrc
-  \: if !dpp#check_files(s:dpp_cache)->empty()
-  \| call dpp#make_state(s:dpp_cache, '$VIM_DPP/dpp.ts'->expand())
+  autocmd vimrc BufWritePost *.lua,*.vim,*.toml,*.go,*.json,vimrc,.vimrc
+  \: if !goda_pm#check_files(s:goda_pm_base)->empty()
+  \| call goda_pm#make_state(s:goda_pm_base)
   \| endif
 endif
 
-autocmd vimrc User Dpp:makeStatePost
+autocmd vimrc User GodaPm:makeStatePost
 \ echohl WarningMsg | echomsg 'end make state' | echohl NONE
+
+command GodaPmInstall call goda_pm#async_ext_action('installer', 'install')
+command GodaPmUpdate call goda_pm#async_ext_action('installer', 'update')
 
 filetype plugin indent on
 syntax enable

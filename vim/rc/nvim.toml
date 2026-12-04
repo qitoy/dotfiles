@@ -3,7 +3,7 @@ repo = 'nvim-treesitter/nvim-treesitter'
 on_event = ['BufRead', 'CursorHold']
 lua_source = '''
 require"nvim-treesitter".setup {
-  install_dir = vim.fn["dpp#get"]("nvim-treesitter").path,
+  install_dir = vim.fn["goda_pm#get"]("nvim-treesitter").path,
 }
 vim.api.nvim_create_autocmd({ "FileType" }, {
   group = "vimrc",

@@ -1,27 +1,17 @@
-hooks_file = '$VIM_DPP/filetype.vim'
+hooks_file = '$VIM_RC/filetype.vim'
 
-# {{{ dpp.vim
+# {{{ goda-pm.vim
 [[plugins]]
-repo = 'Shougo/dpp.vim'
-
-[[plugins]]
-repo = 'Shougo/dpp-ext-lazy'
-
-[[plugins]]
-repo = 'Shougo/dpp-ext-toml'
+repo = 'Shougo/goda-pm.vim'
+# init.vim adds it to 'runtimepath'
+rtp = ''
+hook_post_update = 'call goda_pm#build()'
 
 [[plugins]]
-repo = 'Shougo/dpp-ext-local'
+repo = 'Shougo/goda-pm-ext-lazy.vim'
 
 [[plugins]]
-repo = 'Shougo/dpp-ext-installer'
-hook_add = '''
-command DppInstall call dpp#async_ext_action('installer', 'install')
-command DppUpdate call dpp#async_ext_action('installer', 'update')
-'''
-
-[[plugins]]
-repo = 'Shougo/dpp-protocol-git'
+repo = 'Shougo/goda.vim'
 # }}}
 
 [[plugins]]

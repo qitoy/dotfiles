@@ -21,14 +21,14 @@ export function main(denops: Denops): void {
       const path = await currentFullPath(denops);
       const { dir, name } = stdPath.parse(path);
       const contest = stdPath.basename(stdPath.resolve(dir, "../../"));
-      denops.call("ddt#start", {
+      denops.call("goda_term#start", {
         ui: "terminal",
         name: "camp-run",
         uiParams: {
           terminal: {
             command: ["cargo", "run", "--bin", `${contest}-${name}`],
             cwd: dir,
-            split: "split",
+            split: "horizontal",
           },
         },
       });

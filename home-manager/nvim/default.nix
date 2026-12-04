@@ -7,7 +7,7 @@
 {
   home.file =
     let
-      base = ".cache/dpp/_generated";
+      base = ".cache/goda-pm/_generated";
     in
     pkgs.lib.attrsets.foldlAttrs (
       acc: name: drv:
@@ -22,6 +22,7 @@
     extraPackages = with pkgs; [
       clang-tools
       copilot-language-server
+      go
       nixd
       nixfmt
       nodejs

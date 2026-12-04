@@ -1,0 +1,39 @@
+# {{{ goda-term.vim
+[[plugins]]
+repo = 'Shougo/goda-term.vim'
+hooks_file = '$VIM_RC/goda-term.vim'
+hook_post_update = 'call goda_term#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-term-ui-terminal.vim'
+on_source = 'goda-term.vim'
+hook_post_update = 'call goda_term#build()'
+# }}}
+
+# {{{ goda-skk.vim
+[[plugins]]
+repo = 'Shougo/goda-skk.vim'
+on_map = { ict = '<Plug>(goda-skk-' }
+hooks_file = '$VIM_RC/goda-skk.vim'
+hook_post_update = 'call goda_skk#build()'
+# }}}
+
+# {{{ goda-fi.vim
+[[plugins]]
+repo = 'Shougo/goda-fi.vim'
+hooks_file = '$VIM_RC/goda-fi.vim'
+hook_post_update = 'call goda_fi#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-fi-ui-ff.vim'
+on_source = 'goda-fi.vim'
+hooks_file = '$VIM_RC/goda-fi-ui-ff.vim'
+hook_post_update = 'call goda_fi#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-fi-ui-filer.vim'
+depends = 'goda-fi-ui-ff.vim'
+on_source = 'goda-fi.vim'
+hooks_file = '$VIM_RC/goda-fi-ui-filer.vim'
+hook_post_update = 'call goda_fi#build()'
+# }}}
