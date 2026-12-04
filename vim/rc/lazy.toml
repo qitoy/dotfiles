@@ -55,7 +55,3 @@ hook_source = '''
 inoremap <C-@> <Plug>(dmacro-play-macro)
 nnoremap <C-@> <Plug>(dmacro-play-macro)
 '''
-
-[[plugins]]
-name = 'skk-dict'
-if = false

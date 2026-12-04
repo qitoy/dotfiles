@@ -84,6 +84,10 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		return nil, err
 	}
 	for _, p := range localPlugins {
+		// Not a plugin: the dictionary of goda-skk (rc/goda-skk/main.go).
+		if p.Name() == "skk-dict" {
+			continue
+		}
 		if old, ok := recordPlugins[p.Name()]; ok {
 			p = pm.Merge(old, p)
 		}
