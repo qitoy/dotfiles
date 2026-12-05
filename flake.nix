@@ -67,7 +67,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qitoy-pkgs.url = "./qitoy-pkgs";
+    qitoy-pkgs = {
+      url = "./qitoy-pkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+      };
+    };
 
     cargo-equip = {
       url = "github:qitoy/cargo-equip/support-edition2024-atcoder2025";
