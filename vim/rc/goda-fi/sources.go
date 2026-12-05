@@ -8,9 +8,12 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
+	kindfile "github.com/Shougo/goda-fi-ext/ext/kind/file"
 	"github.com/Shougo/goda-fi-ext/ext/kind/url"
 	"github.com/Shougo/goda-fi-ext/ext/kind/word"
 	"github.com/Shougo/goda-fi.vim/fi"
@@ -212,6 +215,108 @@ func (campSummariesSource) Gather(ctx context.Context, _ sdk.Host, a fi.GatherAr
 		}
 	}
 	return emit(items)
+}
+
+// }}}
+
+// {{{ recentdir: the directories of zsh's chpwd_recent_dirs (plugin/recentdir.vim)
+
+type recentDirSource struct{}
+
+func (recentDirSource) Name() string { return "recentdir" }
+func (recentDirSource) Kind() string { return "file" }
+
+func (recentDirSource) Gather(_ context.Context, _ sdk.Host, a fi.GatherArgs, emit func([]fi.Item) error) error {
+	dir := os.Getenv("ZDOTDIR")
+	if dir == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return err
+		}
+		dir = filepath.Join(home, ".config", "zsh")
+	}
+	data, err := os.ReadFile(filepath.Join(dir, ".chpwd-recent-dirs"))
+	if os.IsNotExist(err) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	var items []fi.Item
+	for line := range strings.Lines(string(data)) {
+		path := unquoteZsh(strings.TrimRight(line, "\n"))
+		if path == "" || path == a.Context.Cwd {
+			continue
+		}
+		if st, err := os.Stat(path); err != nil || !st.IsDir() {
+			continue
+		}
+		items = append(items, fi.Item{
+			Word:   path,
+			Action: kindfile.ActionData{Path: path, IsDirectory: true},
+		})
+	}
+	return emit(items)
+}
+
+// unquoteZsh unquotes a word quoted as ${(q...)word}: $'...', '...' or bare.
+func unquoteZsh(s string) string {
+	switch {
+	case strings.HasPrefix(s, "$'") && strings.HasSuffix(s, "'") && len(s) >= 3:
+		s = s[2 : len(s)-1]
+	case strings.HasPrefix(s, "'") && strings.HasSuffix(s, "'") && len(s) >= 2:
+		return strings.ReplaceAll(s[1:len(s)-1], `'\''`, "'")
+	default:
+		return strings.ReplaceAll(s, `\`, "")
+	}
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		if s[i] != '\\' || i+1 == len(s) {
+			b.WriteByte(s[i])
+			continue
+		}
+		i++
+		switch c := s[i]; c {
+		case 'n':
+			b.WriteByte('\n')
+		case 't':
+			b.WriteByte('\t')
+		case 'e', 'E':
+			b.WriteByte(0x1b)
+		case 'x':
+			if i+2 < len(s) {
+				if v, err := strconv.ParseUint(s[i+1:i+3], 16, 8); err == nil {
+					b.WriteByte(byte(v))
+					i += 2
+					continue
+				}
+			}
+			b.WriteByte(c)
+		default:
+			b.WriteByte(c)
+		}
+	}
+	return b.String()
+}
+
+// tcdAction runs :tcd to the directory of the item.
+func tcdAction(ctx context.Context, h sdk.Host, a fi.ActionArgs) (fi.ActionResult, error) {
+	if len(a.Items) == 0 {
+		return fi.ActionResult{}, nil
+	}
+	path, err := actionPath(a.Items[0])
+	if err != nil {
+		return fi.ActionResult{}, err
+	}
+	if st, err := os.Stat(path); err == nil && !st.IsDir() {
+		path = filepath.Dir(path)
+	}
+	escaped, err := h.Call(ctx, "fnameescape", path)
+	if err != nil {
+		return fi.ActionResult{}, err
+	}
+	s, _ := escaped.(string)
+	_, err = h.Call(ctx, "execute", "tcd "+s)
+	return fi.ActionResult{}, err
 }
 
 // }}}

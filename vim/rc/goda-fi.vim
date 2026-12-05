@@ -23,6 +23,7 @@ nnoremap <Plug>(goda-fi)f <Cmd>call goda_fi#start(#{
 \ ui: 'filer',
 \ sources: [#{ name: 'file', options: #{ path: '%:p:h'->expand() } }],
 \})<CR>
+nnoremap <Plug>(goda-fi)d <Cmd>call goda_fi#start(#{ sources: ['recentdir'] })<CR>
 nnoremap <Plug>(goda-fi)c <Cmd>call goda_fi#start(#{ sources: ['clip'] })<CR>
 " }}}
 

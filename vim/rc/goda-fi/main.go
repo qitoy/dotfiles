@@ -47,6 +47,7 @@ func newBuilder() *fi.Builder {
 	b.AddSource(clipSource{})
 	b.AddSource(cliphistSource{})
 	b.AddSource(campSummariesSource{})
+	b.AddSource(recentDirSource{})
 
 	b.AddFilter(matchersubstring.New(matchersubstring.Params{}))
 	b.AddFilter(converterhldir.New(converterhldir.Params{}))
@@ -62,6 +63,10 @@ func newBuilder() *fi.Builder {
 	b.AddKindAction("file", "filer", fi.Action{
 		Description: "start goda-fi-ui-filer from the path.",
 		Run:         filerAction,
+	})
+	b.AddKindAction("file", "tcd", fi.Action{
+		Description: ":tcd to the directory of the item.",
+		Run:         tcdAction,
 	})
 	b.AddKindAction("file", "grep", fi.Action{
 		Description: "Grep from the path.",
@@ -81,6 +86,10 @@ func newBuilder() *fi.Builder {
 			},
 			"fileold": {
 				Converters: []string{"converterhldir"},
+			},
+			"recentdir": {
+				Converters:    []string{"converterhldir"},
+				DefaultAction: "tcd",
 			},
 		},
 		SourceParams: map[string]fi.Params{
