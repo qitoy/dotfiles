@@ -34,9 +34,6 @@ call pum#set_option(#{
 \ previewer: 'goda_cmp#get_previewer',
 \})
 
-" Use terminal completion
-call goda_cmp#enable_terminal()
-
 if mode() ==# 'c' && getcmdtype() ==# ':'
   call goda_cmp#enable_cmdline()
 endif

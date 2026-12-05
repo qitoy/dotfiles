@@ -41,7 +41,6 @@ func configure(b *cmp.Builder) {
 			"TextChangedP",
 			"CmdlineEnter",
 			"CmdlineChanged",
-			"TextChangedT",
 		},
 	})
 
@@ -55,8 +54,9 @@ func configure(b *cmp.Builder) {
 		},
 	})
 
-	// goda-term
-	b.PatchFiletypes([]string{"goda-term-shell", "goda-term-terminal"}, cmp.Config{
+	// goda-term: shell only. No completion in terminals, where the popup
+	// would cover pagers such as less.
+	b.PatchFiletype("goda-term-shell", cmp.Config{
 		SpecialBufferCompletion: new(true),
 		SourceOptions: map[string]cmp.SourceOption{
 			"_": {KeywordPattern: `[0-9a-zA-Z_./#:-]*`},
