@@ -7,6 +7,7 @@
     ghq
     jq
     opencode
+    python3
     ripgrep
     trash-cli
     tree
