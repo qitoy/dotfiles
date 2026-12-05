@@ -1,9 +1,0 @@
-[lambda]
-body = '''
-|$1| {$0}
-'''
-
-[yesno]
-body = '''
-if $0 { "Yes" } else { "No" }
-'''
