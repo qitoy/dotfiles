@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/Shougo/goda-skk.vim/dictionary/sweet"
 	"github.com/Shougo/goda-skk.vim/engine"
 )
 
@@ -77,6 +78,9 @@ func main() {
 				filepath.Join(os.Getenv("VIM_RC"), "goda-skk", "SKK-JISYO.my"),
 				"utf-8",
 			),
+			// sweet-server (home-manager/nvim): not learned, or the
+			// phrases it converts would fill the user dictionary.
+			engine.NoLearn(sweet.New(sweet.Params{})),
 		},
 		UserDictionary: "~/.skkeleton/userDictionary",
 		Keymaps: map[string]map[string]string{
