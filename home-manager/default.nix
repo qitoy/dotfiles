@@ -1,7 +1,5 @@
 {
   imports = [
-    ./modules/niri
-
     ./common.nix
     ./compe
     ./fonts.nix

@@ -1,9 +1,13 @@
 { ... }:
 {
-  qitoy.programs.niri = {
+  wayland.windowManager.niri = {
     enable = true;
-    xwayland = true;
+    # systemdユニットとportalはNixOS側のprograms.niriが用意する
+    systemd.enable = false;
+    portalPackage = null;
     settings = {
+      prefer-no-csd = { };
+
       input = {
         keyboard = {
           xkb = {
@@ -242,9 +246,8 @@
         "Ctrl+Alt+Delete".quit = { };
         "Mod+Shift+P".power-off-monitors = { };
       };
+
+      spawn-at-startup = "noctalia";
     };
-    spawn-at-startup = [
-      "noctalia"
-    ];
   };
 }
