@@ -60,6 +60,9 @@
   ];
 
   programs.niri.enable = true;
+  # Login screen (greetd). Sessions start by niri-session, so that
+  # graphical-session.target (fcitx5, cliphist, ...) is reached.
+  services.displayManager.noctalia-greeter.enable = true;
   security.rtkit.enable = true;
 
   programs.zsh.enable = true;

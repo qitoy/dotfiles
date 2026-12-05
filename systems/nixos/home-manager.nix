@@ -34,7 +34,11 @@
 
     # gui
     thunar
-    vivaldi
+    # Native Wayland, so that fcitx5 reads keys with the keymap of niri
+    # (under XWayland it uses its own layout and Dvorak is lost).
+    (vivaldi.override {
+      commandLineArgs = "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3";
+    })
   ];
 
   home.sessionVariables = { };
