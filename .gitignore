@@ -10,3 +10,5 @@
 
 !/.gitignore
 !/vim/**
+!/.claude/settings.json
+!/.claude/hooks/**
