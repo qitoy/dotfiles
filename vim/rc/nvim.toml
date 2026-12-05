@@ -18,15 +18,9 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 
 # {{{ lsp
 [[plugins]]
-repo = 'uga-rosa/ddc-source-lsp-setup'
-depends = 'ddc-source-lsp'
-
-[[plugins]]
 repo = 'neovim/nvim-lspconfig'
-depends = 'ddc-source-lsp-setup'
 on_event = ['BufRead', 'CursorHold']
 lua_source = '''
-require'ddc_source_lsp_setup'.setup()
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('UserLspConfig', {}),
     callback = function(ev)

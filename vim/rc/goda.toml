@@ -37,3 +37,18 @@ on_source = 'goda-fi.vim'
 hooks_file = '$VIM_RC/goda-fi-ui-filer.vim'
 hook_post_update = 'call goda_fi#build()'
 # }}}
+
+# {{{ goda-cmp.vim
+[[plugins]]
+repo = 'Shougo/goda-cmp.vim'
+on_event = ['InsertEnter', 'CmdlineEnter', 'CursorHold']
+on_source = 'goda-term.vim'
+depends = 'pum.vim'
+hooks_file = '$VIM_RC/goda-cmp.vim'
+hook_post_update = 'call goda_cmp#build()'
+
+[[plugins]]
+repo = 'Shougo/goda-cmp-ui-pum.vim'
+depends = 'pum.vim'
+on_source = 'goda-cmp.vim'
+# }}}

@@ -53,7 +53,6 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 	}{
 		{"$VIM_RC/plugins.toml", pm.Plugin{"lazy": false}},
 		{"$VIM_RC/lazy.toml", pm.Plugin{"lazy": true}},
-		{"$VIM_RC/ddc.toml", pm.Plugin{"lazy": true}},
 		{"$VIM_RC/goda.toml", pm.Plugin{"lazy": true, "depends": "goda.vim"}},
 		{"$VIM_RC/nvim.toml", pm.Plugin{"lazy": true}},
 	} {

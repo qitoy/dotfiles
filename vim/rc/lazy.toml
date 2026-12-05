@@ -55,3 +55,13 @@ hook_source = '''
 inoremap <C-@> <Plug>(dmacro-play-macro)
 nnoremap <C-@> <Plug>(dmacro-play-macro)
 '''
+
+[[plugins]]
+repo = 'Shougo/pum.vim'
+hook_source = '''
+call pum#set_option(#{
+\ preview: v:true,
+\ preview_height: 100,
+\ preview_width: 80,
+\})
+'''
