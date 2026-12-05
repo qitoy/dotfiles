@@ -4,7 +4,6 @@
 let
   username = "qitoy";
   system = "x86_64-linux";
-  sources = inputs.nixpkgs.legacyPackages.${system}.callPackage ../../_sources/generated.nix { };
 in
 inputs.nixpkgs.lib.nixosSystem {
   inherit system;
@@ -19,7 +18,7 @@ inputs.nixpkgs.lib.nixosSystem {
     {
       home-manager = {
         extraSpecialArgs = {
-          inherit inputs sources username;
+          inherit inputs username;
         };
         useUserPackages = true;
         useGlobalPkgs = true;

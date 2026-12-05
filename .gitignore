@@ -6,8 +6,6 @@
 !/nixos/**
 !/home-manager/**
 !/systems/**
-!/_sources/**
-!/nvfetcher.toml
 !/qitoy-pkgs/**
 
 !/.gitignore
