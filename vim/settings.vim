@@ -59,3 +59,9 @@ set mouse=
 
 " TODO 別のいい場所に置く
 lua require('extmode')
+
+" GUI (Shougo/ng)
+if exists('g:ng')
+  set guifont=Moralerspace\ Neon:h12
+  set lines=40 columns=120
+endif

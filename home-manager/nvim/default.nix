@@ -4,7 +4,13 @@
   inputs,
   ...
 }:
+let
+  selfpkgs = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
+  # Neovim GUI
+  home.packages = [ selfpkgs.ng ];
+
   home.file =
     let
       base = ".cache/goda-pm/_generated";
