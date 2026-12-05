@@ -17,10 +17,12 @@
       };
 
       perSystem =
-        { pkgs, ... }:
+        { pkgs, inputs', ... }:
         {
           packages = pkgs.lib.filesystem.packagesFromDirectoryRecursive {
-            inherit (pkgs) callPackage;
+            callPackage = pkgs.lib.callPackageWith (
+              pkgs // { inherit (inputs'.sweet-ime.packages) sweet-ime; }
+            );
             directory = ./pkgs;
           };
 
@@ -67,6 +69,11 @@
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sweet-ime = {
+      url = "github:frost-1256/sweet-ime";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

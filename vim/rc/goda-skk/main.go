@@ -78,7 +78,7 @@ func main() {
 				filepath.Join(os.Getenv("VIM_RC"), "goda-skk", "SKK-JISYO.my"),
 				"utf-8",
 			),
-			// sweet-server (home-manager/nvim): not learned, or the
+			// sweet-server (home-manager/sweet-ime): not learned, or the
 			// phrases it converts would fill the user dictionary.
 			engine.NoLearn(sweet.New(sweet.Params{})),
 		},

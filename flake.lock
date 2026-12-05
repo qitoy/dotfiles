@@ -280,6 +280,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
+        "sweet-ime": "sweet-ime",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix",
         "xremap": "xremap"
@@ -327,6 +328,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sweet-ime": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796490707,
+        "narHash": "sha256-MIGfwCKYwYChA8NAT3gLVvflGV/Y6v28wuh7jp5airo=",
+        "owner": "frost-1256",
+        "repo": "sweet-ime",
+        "rev": "1c92d20b0b20625bf7e170ac5e97fc282fa0a58c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "frost-1256",
+        "repo": "sweet-ime",
         "type": "github"
       }
     },
