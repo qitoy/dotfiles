@@ -17,9 +17,12 @@
       };
 
       perSystem =
-        { inputs', ... }:
+        { pkgs, ... }:
         {
-          packages = inputs'.qitoy-pkgs.packages;
+          packages = pkgs.lib.filesystem.packagesFromDirectoryRecursive {
+            inherit (pkgs) callPackage;
+            directory = ./pkgs;
+          };
 
           treefmt = {
             projectRootFile = "flake.nix";
@@ -65,15 +68,6 @@
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    qitoy-pkgs = {
-      url = "./qitoy-pkgs";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        systems.follows = "systems";
-      };
     };
 
     cargo-equip = {

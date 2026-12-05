@@ -271,28 +271,6 @@
         "type": "github"
       }
     },
-    "qitoy-pkgs": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "path": "./qitoy-pkgs",
-        "type": "path"
-      },
-      "original": {
-        "path": "./qitoy-pkgs",
-        "type": "path"
-      },
-      "parent": []
-    },
     "root": {
       "inputs": {
         "cargo-equip": "cargo-equip",
@@ -302,7 +280,6 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "qitoy-pkgs": "qitoy-pkgs",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix",
         "xremap": "xremap"
