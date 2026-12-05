@@ -60,16 +60,23 @@ vim.lsp.config('nixd', {
 })
 
 vim.lsp.config('rust_analyzer', {
+  -- Start it with the environment of the .envrc of the workspace (the
+  -- toolchain pinned for the contest), not that of Neovim.
+  cmd = function(dispatchers, config)
+    local cmd = { 'rust-analyzer' }
+    if config.root_dir and vim.fn.executable('direnv') == 1 then
+      cmd = { 'direnv', 'exec', config.root_dir, 'rust-analyzer' }
+    end
+    return vim.lsp.rpc.start(cmd, dispatchers, {
+      cwd = config.cmd_cwd or config.root_dir,
+      env = config.cmd_env,
+    })
+  end,
   settings = {
     ['rust-analyzer'] = {
       check = {
         command = 'clippy'
       },
-      server = {
-        extraEnv = {
-          RUSTUP_TOOLCHAIN = '1.89.0'
-        }
-      }
     }
   },
 })
