@@ -1,13 +1,4 @@
 [[plugins]]
-repo = 'lervag/vimtex'
-on_ft = ['tex']
-hook_add = '''
-let g:vimtex_view_method = 'zathura_simple'
-let g:vimtex_syntax_enabled = 0
-let g:vimtex_syntax_conceal_disable = 1
-'''
-
-[[plugins]]
 repo = 'vim-jp/vimdoc-ja'
 on_ft = 'help'
 hook_add = 'set helplang=ja'
@@ -20,40 +11,6 @@ noremap * <Plug>(asterisk-z*)
 noremap # <Plug>(asterisk-z#)
 noremap g* <Plug>(asterisk-gz*)
 noremap g# <Plug>(asterisk-gz#)
-'''
-
-[[plugins]]
-repo = 'thinca/vim-qfreplace'
-on_cmd = 'Qfreplace'
-
-[[plugins]]
-repo = 'itchyny/vim-qfedit'
-on_event = 'QuickFixCmdPre'
-
-[[plugins]]
-repo = 'lambdalisue/vim-quickrun-neovim-job'
-
-[[plugins]]
-repo = 'statiolake/vim-quickrun-runner-nvimterm'
-
-[[plugins]]
-repo = 'thinca/vim-quickrun'
-on_cmd = 'QuickRun'
-depends = ['vim-quickrun-neovim-job', 'vim-quickrun-runner-nvimterm']
-hook_add = '''
-let g:quickrun_config = {
-\ '_': {
-\   'runner': 'neovim_job',
-\ },
-\}
-'''
-
-[[plugins]]
-repo = 'tani/dmacro.vim'
-on_event = ['InsertEnter', 'CursorHold', 'BufRead']
-hook_source = '''
-inoremap <C-@> <Plug>(dmacro-play-macro)
-nnoremap <C-@> <Plug>(dmacro-play-macro)
 '''
 
 [[plugins]]

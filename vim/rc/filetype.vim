@@ -26,8 +26,6 @@ setlocal noexpandtab
 
 " markdown {{{
 setlocal wrap
-nnoremap <buffer> K
-\ <cmd>QuickRun -exec '/usr/bin/env ejdict %{expand("<cword>")}' -outputter popup<CR>
 " }}}
 
 " tex {{{
