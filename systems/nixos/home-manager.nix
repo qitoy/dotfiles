@@ -24,13 +24,9 @@
     # command
     ffmpeg
     brightnessctl
-    imagemagick
-    ghostscript
-    vhs
 
     ## rust
     rustup
-    cargo-udeps
 
     # gui
     thunar
@@ -52,10 +48,4 @@
     size = 22;
   };
   gtk.enable = true;
-
-  programs.opam.enable = true;
-
-  programs.imv.enable = true;
-
-  services.cliphist.enable = true;
 }

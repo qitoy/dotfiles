@@ -11,8 +11,5 @@ in
   home.packages = [
     selfpkgs.cargo-compete
     cargo-equip
-    pkgs.cargo-udeps
-    pkgs.python3Packages.online-judge-tools
-    pkgs.python3Packages.online-judge-api-client
   ];
 }

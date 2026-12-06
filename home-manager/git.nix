@@ -9,9 +9,6 @@ in
     enable = true;
     settings = {
       inherit user;
-      aliases = {
-        browse = "!deno run --allow-net --allow-run --allow-read --allow-env jsr:@lambdalisue/git-browse/cli";
-      };
     };
     ignores = [
       "*.DS_Store"
@@ -19,7 +16,6 @@ in
       "*.netrwhist"
       "*.out"
       "*.gch"
-      ".jj"
       "result"
       "result-*"
       ".direnv"
@@ -30,16 +26,6 @@ in
     enable = true;
     settings = {
       git_protocol = "ssh";
-    };
-  };
-
-  programs.jujutsu = {
-    enable = true;
-    settings = {
-      inherit user;
-      ui = {
-        pager = "less -FRX --tabs 4";
-      };
     };
   };
 }

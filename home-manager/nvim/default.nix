@@ -27,15 +27,11 @@ in
     package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
     extraPackages = with pkgs; [
       clang-tools
-      copilot-language-server
       go
       nixd
       nixfmt
-      nodejs
       python3Packages.python-lsp-server
       taplo
-      texlab
-      vim-language-server
       # zathura
     ];
     defaultEditor = true;

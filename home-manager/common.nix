@@ -2,11 +2,9 @@
 {
   home.packages = with pkgs; [
     bat
-    deno
     fd
     ghq
     jq
-    opencode
     python3
     ripgrep
     trash-cli

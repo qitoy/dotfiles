@@ -7,6 +7,9 @@
     inputs.noctalia.homeModules.default
   ];
 
+  # Clipboard history of the clipboard widget.
+  services.cliphist.enable = true;
+
   programs.noctalia = {
     enable = true;
 

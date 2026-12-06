@@ -77,13 +77,10 @@ vim.lsp.config('rust_analyzer', {
 
 vim.lsp.enable({
   "clangd",
-  "denols",
   "nixd",
   "pylsp",
   "rust_analyzer",
   "taplo",
-  "texlab",
-  "vimls",
 })
 '''
 # }}}
