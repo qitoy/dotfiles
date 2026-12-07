@@ -13,7 +13,7 @@ function s:term_start(name, ...) abort
   \})
 endfunction
 command! -nargs=* Term
-\ call s:term_start('default-' .. tabpagenr(), <f-args>)
+\ call s:term_start('default-' .. tabid#get(), <f-args>)
 command! -nargs=* TermNew
 \ call s:term_start('default-' .. win_getid(), <f-args>)
 " }}}

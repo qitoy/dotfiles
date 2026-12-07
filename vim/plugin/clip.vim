@@ -1,4 +1,4 @@
-command! Clip drop `='vimrc://clip-' .. tabpagenr()`
+command! Clip drop `='vimrc://clip-' .. tabid#get()`
 
 autocmd vimrc BufNewFile vimrc://clip* call s:clip_init()
 
