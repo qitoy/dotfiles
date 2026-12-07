@@ -43,16 +43,6 @@ vim.lsp.config('clangd', {
   },
 })
 
-vim.lsp.config('nixd', {
-  settings = {
-    nixd = {
-      formatting = {
-        command = { "nixfmt" },
-      }
-    }
-  }
-})
-
 vim.lsp.config('rust_analyzer', {
   -- Start it with the environment of the .envrc of the workspace (the
   -- toolchain pinned for the contest), not that of Neovim.
@@ -77,10 +67,7 @@ vim.lsp.config('rust_analyzer', {
 
 vim.lsp.enable({
   "clangd",
-  "nixd",
-  "pylsp",
   "rust_analyzer",
-  "taplo",
 })
 '''
 # }}}

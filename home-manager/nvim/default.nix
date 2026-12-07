@@ -28,11 +28,6 @@ in
     extraPackages = with pkgs; [
       clang-tools
       go
-      nixd
-      nixfmt
-      python3Packages.python-lsp-server
-      taplo
-      # zathura
     ];
     defaultEditor = true;
     sideloadInitLua = true;
