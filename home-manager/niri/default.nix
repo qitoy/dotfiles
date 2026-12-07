@@ -50,7 +50,7 @@
         "Mod+Shift+Slash".show-hotkey-overlay = { };
         "Mod+T" = {
           _props.hotkey-overlay-title = "Open a Terminal";
-          spawn = "ghostty";
+          spawn = "ng";
         };
         "Mod+D" = {
           _props.hotkey-overlay-title = "Run an Application";

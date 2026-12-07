@@ -8,7 +8,6 @@
     ./noctalia
     ./nvim
     ./sweet-ime
-    ./terminal
     ./zsh
   ];
 }

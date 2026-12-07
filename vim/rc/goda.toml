@@ -10,14 +10,6 @@ on_source = 'goda-term.vim'
 hook_post_update = 'call goda_term#build()'
 # }}}
 
-# {{{ goda-skk.vim
-[[plugins]]
-repo = 'Shougo/goda-skk.vim'
-on_map = { ict = '<Plug>(goda-skk-' }
-hooks_file = '$VIM_RC/goda-skk.vim'
-hook_post_update = 'call goda_skk#build()'
-# }}}
-
 # {{{ goda-fi.vim
 [[plugins]]
 repo = 'Shougo/goda-fi.vim'

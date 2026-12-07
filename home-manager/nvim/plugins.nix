@@ -38,6 +38,4 @@
         ]
       )).dependencies;
     };
-
-  skk-dict = pkgs.skkDictionaries.l;
 }
