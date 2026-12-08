@@ -16,9 +16,11 @@ func configure(b *cmp.Builder) {
 		SourceOptions: map[string]cmp.SourceOption{
 			"_": {
 				IgnoreCase: new(true),
-				Matchers:   []string{"matcherfuzzy"},
-				Sorters:    []string{"sorterfuzzy"},
-				Converters: []string{"converterremoveoverlap"},
+				// ASCII words only: Japanese is not completed.
+				KeywordPattern: `\w+`,
+				Matchers:       []string{"matcherfuzzy"},
+				Sorters:        []string{"sorterfuzzy"},
+				Converters:     []string{"converterremoveoverlap"},
 			},
 			"nvimlsp": {
 				Mark:                   "| LSP",
