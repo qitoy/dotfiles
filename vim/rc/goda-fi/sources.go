@@ -250,8 +250,14 @@ func (recentDirSource) Gather(_ context.Context, _ sdk.Host, a fi.GatherArgs, em
 		if st, err := os.Stat(path); err != nil || !st.IsDir() {
 			continue
 		}
+		// The trailing slash lets converterhldir highlight the last component
+		// as a directory too.
+		word := path
+		if !strings.HasSuffix(word, "/") {
+			word += "/"
+		}
 		items = append(items, fi.Item{
-			Word:   path,
+			Word:   word,
 			Action: kindfile.ActionData{Path: path, IsDirectory: true},
 		})
 	}
