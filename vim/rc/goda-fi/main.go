@@ -87,6 +87,10 @@ func newBuilder() *fi.Builder {
 			"fileold": {
 				Converters: []string{"converterhldir"},
 			},
+			// The input is rg's pattern when the source is volatile.
+			"rg": {
+				Matchers: []string{},
+			},
 			"recentdir": {
 				Converters:    []string{"converterhldir"},
 				DefaultAction: "tcd",

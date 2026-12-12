@@ -25,6 +25,12 @@ nnoremap <Plug>(goda-fi)f <Cmd>call goda_fi#start(#{
 \})<CR>
 nnoremap <Plug>(goda-fi)d <Cmd>call goda_fi#start(#{ sources: ['recentdir'] })<CR>
 nnoremap <Plug>(goda-fi)c <Cmd>call goda_fi#start(#{ sources: ['clip'] })<CR>
+nnoremap <Plug>(goda-fi)/ <Cmd>call goda_fi#start(#{
+\ sources: [#{ name: 'rg', params: #{ input: 'Pattern: '->input() } }],
+\})<CR>
+nnoremap <Plug>(goda-fi)g <Cmd>call goda_fi#start(#{
+\ sources: [#{ name: 'rg', options: #{ volatile: v:true } }],
+\})<CR>
 " }}}
 
 " hook_source {{{
