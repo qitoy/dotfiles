@@ -32,6 +32,7 @@
               nixfmt.enable = true;
               taplo.enable = true;
               stylua.enable = true;
+              gofmt.enable = true;
             };
           };
         };
