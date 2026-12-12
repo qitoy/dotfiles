@@ -28,7 +28,7 @@ func main() {
 		EnableAdditionalTextEdit: true,
 	}))
 	b.AddSource(around.New(around.Params{}))
-	b.AddSource(buffer.New(buffer.Params{BufNameStyle: "basename"}))
+	b.AddSource(buffer.New(buffer.Params{}))
 	b.AddSource(cmdline.New())
 	b.AddSource(cmdlinehistory.New(cmdlinehistory.Params{}))
 	b.AddSource(vim.New())
