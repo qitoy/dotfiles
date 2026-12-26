@@ -31,15 +31,19 @@ func main() {
 func newBuilder() *fi.Builder {
 	b := fi.New()
 
-	b.AddUI(ff.New())
-	b.AddUI(filer.New())
+	// The params of the UIs are uiParams below: those of New take a zero
+	// field (winCol 0) as the default.
+	b.AddUI(ff.New(ff.Params{}))
+	b.AddUI(filer.New(filer.Params{}))
 
 	b.AddSource(file.New(file.Params{}))
 	b.AddSource(fileold.New())
 	b.AddSource(buffer.New())
 	b.AddSource(filepoint.New())
-	b.AddSource(rg.New(rg.Params{}))
-	b.AddSource(pmfi.New())
+	b.AddSource(rg.New(rg.Params{
+		Args: []string{"--column", "--no-heading", "--json"},
+	}))
+	b.AddSource(pmfi.New(pmfi.Params{}))
 	b.AddSourceAs("filegit", fileexternal.New(fileexternal.Params{
 		Cmd: []string{"git", "ls-files", "-co", "--exclude-standard"},
 	}))
@@ -49,12 +53,14 @@ func newBuilder() *fi.Builder {
 	b.AddSource(campSummariesSource{})
 	b.AddSource(recentDirSource{})
 
-	b.AddFilter(matchersubstring.New(matchersubstring.Params{}))
+	b.AddFilter(matchersubstring.New(matchersubstring.Params{
+		HighlightMatched: "Search",
+	}))
 	b.AddFilter(converterhldir.New(converterhldir.Params{}))
 
-	b.AddKind(kindfile.New())
+	b.AddKind(kindfile.New(kindfile.Params{}))
 	b.AddKind(word.New())
-	b.AddKind(url.New())
+	b.AddKind(url.New(url.Params{}))
 	b.AddKind(uiSelectKind{})
 	b.AddKind(cliphistKind{})
 
@@ -94,16 +100,6 @@ func newBuilder() *fi.Builder {
 			"recentdir": {
 				Converters:    []string{"converterhldir"},
 				DefaultAction: "tcd",
-			},
-		},
-		SourceParams: map[string]fi.Params{
-			"rg": {
-				"args": []string{"--column", "--no-heading", "--json"},
-			},
-		},
-		FilterParams: map[string]fi.Params{
-			"matchersubstring": {
-				"highlightMatched": "Search",
 			},
 		},
 		KindOptions: map[string]fi.KindOptions{

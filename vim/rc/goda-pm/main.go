@@ -15,8 +15,11 @@ import (
 
 func main() {
 	b := pm.New()
-	b.AddProtocol(git.New())
-	b.AddExt(installer.New())
+	b.AddProtocol(git.New(git.Params{}))
+	b.AddExt(installer.New(installer.Params{
+		CheckDiff:    true,
+		MaxProcesses: 5,
+	}))
 	b.SetConfig(config)
 	b.Main()
 }
@@ -27,10 +30,6 @@ func config(ctx context.Context, c *pm.ConfigArgs) (*pm.ConfigReturn, error) {
 		"$VIM_DIR/mappings.vim",
 		"$VIM_DIR/ftrc.vim",
 		"$VIM_DIR/nvim.lua",
-	}
-	c.Options.ExtParams["installer"] = pm.Params{
-		"checkDiff":    true,
-		"maxProcesses": 5,
 	}
 	c.Options.Protocols = []string{"git"}
 

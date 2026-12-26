@@ -2,32 +2,27 @@
 [[plugins]]
 repo = 'Shougo/goda-term.vim'
 hooks_file = '$VIM_RC/goda-term.vim'
-hook_post_update = 'call goda_term#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-term-ui-terminal.vim'
 on_source = 'goda-term.vim'
-hook_post_update = 'call goda_term#build()'
 # }}}
 
 # {{{ goda-fi.vim
 [[plugins]]
 repo = 'Shougo/goda-fi.vim'
 hooks_file = '$VIM_RC/goda-fi.vim'
-hook_post_update = 'call goda_fi#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-fi-ui-ff.vim'
 on_source = 'goda-fi.vim'
 hooks_file = '$VIM_RC/goda-fi-ui-ff.vim'
-hook_post_update = 'call goda_fi#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-fi-ui-filer.vim'
 depends = 'goda-fi-ui-ff.vim'
 on_source = 'goda-fi.vim'
 hooks_file = '$VIM_RC/goda-fi-ui-filer.vim'
-hook_post_update = 'call goda_fi#build()'
 # }}}
 
 # {{{ goda-cmp.vim
@@ -37,7 +32,6 @@ on_event = ['InsertEnter', 'CmdlineEnter', 'CursorHold']
 on_source = 'goda-term.vim'
 depends = 'pum.vim'
 hooks_file = '$VIM_RC/goda-cmp.vim'
-hook_post_update = 'call goda_cmp#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-cmp-ui-pum.vim'

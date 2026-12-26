@@ -5,7 +5,6 @@ hooks_file = '$VIM_RC/filetype.vim'
 repo = 'Shougo/goda-pm.vim'
 # init.vim adds it to 'runtimepath'
 rtp = ''
-hook_post_update = 'call goda_pm#build()'
 
 [[plugins]]
 repo = 'Shougo/goda-pm-ext-lazy.vim'

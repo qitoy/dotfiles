@@ -8,13 +8,8 @@ import (
 
 func main() {
 	b := term.New()
-	b.AddUI(terminal.New())
-	b.PatchGlobal(term.Options{
-		UIParams: map[string]term.Params{
-			"terminal": {
-				"promptPattern": `% `,
-			},
-		},
-	})
+	b.AddUI(terminal.New(terminal.Params{
+		PromptPattern: `% `,
+	}))
 	b.Main()
 }

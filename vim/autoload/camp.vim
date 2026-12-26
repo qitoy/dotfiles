@@ -5,11 +5,6 @@ let s:goda = goda#configured#new('camp', #{
 \})
 call s:goda.register()
 
-function camp#build() abort
-  call s:goda.build()
-  call s:goda.register()
-endfunction
-
 function s:notify(method, ...) abort
   call call('goda#notify', ['camp', a:method, '%:p'->expand()] + a:000)
 endfunction
